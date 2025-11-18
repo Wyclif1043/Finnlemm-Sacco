@@ -3,16 +3,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ushuru Investment Co-operative - Members Portal</title>
+    <title>Finnlemm Sacco - Members Portal</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         :root {
-            --maroon: #7A1F23;
-            --gold: #F5B800;
-            --brown-gray: #6C3F33;
-            --light-gray: #f5f5f5;
-            --dark-gray: #333;
+            --navy-blue: #1a2b4a;
+            --light-gray: #f5f5f7;
+            --silver: #d1d5db;
+            --accent-blue: #2c4a7a;
             --white: #ffffff;
+            --dark-gray: #333;
             --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
         }
 
@@ -35,13 +35,26 @@
 
         .login-left {
             flex: 1;
-            background: linear-gradient(to bottom right, var(--maroon), #5a1519);
+            background: linear-gradient(to bottom right, var(--navy-blue), #0f1c33);
             display: flex;
             flex-direction: column;
             justify-content: center;
             align-items: center;
             color: var(--white);
             padding: 40px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .login-left::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0,0 L100,0 L100,100 Z" fill="rgba(255,255,255,0.05)"/></svg>');
+            background-size: cover;
         }
 
         .login-logo {
@@ -49,17 +62,19 @@
             align-items: center;
             gap: 15px;
             margin-bottom: 30px;
+            position: relative;
+            z-index: 1;
         }
 
         .login-logo-icon {
             width: 60px;
             height: 60px;
-            background-color: var(--gold);
+            background-color: var(--silver);
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
-            color: var(--maroon);
+            color: var(--navy-blue);
             font-weight: bold;
             font-size: 24px;
         }
@@ -70,7 +85,11 @@
         }
 
         .login-logo-text span {
-            color: var(--gold);
+            color: var(--silver);
+            font-weight: normal;
+            font-size: 20px;
+            display: block;
+            margin-top: 5px;
         }
 
         .login-tagline {
@@ -78,10 +97,14 @@
             margin-bottom: 40px;
             text-align: center;
             max-width: 500px;
+            position: relative;
+            z-index: 1;
         }
 
         .login-features {
             max-width: 500px;
+            position: relative;
+            z-index: 1;
         }
 
         .login-feature {
@@ -92,7 +115,7 @@
         }
 
         .login-feature i {
-            color: var(--gold);
+            color: var(--silver);
             font-size: 20px;
         }
 
@@ -102,6 +125,7 @@
             justify-content: center;
             align-items: center;
             padding: 40px;
+            background-color: var(--white);
         }
 
         .login-form {
@@ -111,7 +135,7 @@
 
         .form-title {
             font-size: 28px;
-            color: var(--maroon);
+            color: var(--navy-blue);
             margin-bottom: 10px;
         }
 
@@ -140,8 +164,9 @@
         }
 
         .form-input:focus {
-            border-color: var(--maroon);
+            border-color: var(--navy-blue);
             outline: none;
+            box-shadow: 0 0 0 2px rgba(26, 43, 74, 0.2);
         }
 
         .form-options {
@@ -158,8 +183,9 @@
         }
 
         .forgot-password {
-            color: var(--maroon);
+            color: var(--navy-blue);
             text-decoration: none;
+            font-weight: 500;
         }
 
         .btn {
@@ -175,21 +201,21 @@
         }
 
         .btn-primary {
-            background-color: var(--maroon);
+            background-color: var(--navy-blue);
             color: var(--white);
         }
 
         .btn-primary:hover {
-            background-color: #5a1519;
+            background-color: var(--accent-blue);
         }
 
         .btn-secondary {
-            background-color: var(--gold);
-            color: var(--maroon);
+            background-color: var(--silver);
+            color: var(--navy-blue);
         }
 
         .btn-secondary:hover {
-            background-color: #e0a800;
+            background-color: #b8c2cc;
         }
 
         .form-footer {
@@ -199,9 +225,31 @@
         }
 
         .form-footer a {
-            color: var(--maroon);
+            color: var(--navy-blue);
             text-decoration: none;
             font-weight: 500;
+        }
+
+        .demo-credentials {
+            margin-top: 30px;
+            padding: 20px;
+            background-color: var(--light-gray);
+            border-radius: 6px;
+            border-left: 4px solid var(--navy-blue);
+        }
+
+        .demo-credentials p {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 10px;
+        }
+
+        .demo-credentials p:first-child {
+            font-weight: bold;
+        }
+
+        .demo-credentials p:last-child {
+            margin-bottom: 0;
         }
 
         /* Responsive Design */
@@ -214,6 +262,7 @@
                 padding: 30px 20px;
             }
         }
+
         .logo-image {
             width: 60px;
             height: 60px;
@@ -226,17 +275,37 @@
         .login-logo-icon {
             display: none;
         }
+        
+        .sacco-info {
+            margin-top: 40px;
+            padding: 20px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            max-width: 500px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .sacco-info h3 {
+            margin-bottom: 10px;
+            color: var(--silver);
+        }
+        
+        .sacco-info p {
+            font-size: 14px;
+            line-height: 1.5;
+        }
     </style>
 </head>
 <body>
     <div class="login-container">
         <div class="login-left">
             <div class="login-logo">
-                <img src="images/ushuhuru.JPG" alt="Ushuru Investment Co-operative" class="logo-image">
-                <div class="login-logo-text">USHURU <span>INVESTMENT</span></div>
+                <div class="login-logo-icon">F</div>
+                <div class="login-logo-text">FINNLEMM <span>SACCO SOCIETY</span></div>
             </div>
             <div class="login-tagline">
-                Members Portal - Manage your investments, track contributions, and communicate with the society in real-time
+                Members Portal - Manage your savings, track contributions, and access loans at competitive rates
             </div>
             <div class="login-features">
                 <div class="login-feature">
@@ -244,24 +313,29 @@
                     <span>Secure access with Two-Factor Authentication</span>
                 </div>
                 <div class="login-feature">
-                    <i class="fas fa-chart-line"></i>
-                    <span>Real-time investment tracking and management</span>
+                    <i class="fas fa-piggy-bank"></i>
+                    <span>Track your savings and contributions in real-time</span>
                 </div>
                 <div class="login-feature">
-                    <i class="fas fa-file-contract"></i>
-                    <span>Online document submission and approval</span>
+                    <i class="fas fa-hand-holding-usd"></i>
+                    <span>Apply for loans with fair and reasonable rates</span>
                 </div>
                 <div class="login-feature">
                     <i class="fas fa-comments"></i>
                     <span>Direct communication with society management</span>
                 </div>
             </div>
+            
+            <div class="sacco-info">
+                <h3>About Finnlemm Sacco</h3>
+                <p>Finnlemm is a Savings and Credit Co-operative Society (SACCO) deriving its members from the employees of Diplomatic Missions, Non-Governmental Organisations and their affiliates. Our main objective is to promote thrift among members by according them an opportunity to accumulate their savings.</p>
+            </div>
         </div>
         
         <div class="login-right">
             <div class="login-form">
                 <h2 class="form-title">Member Login</h2>
-                <p class="form-subtitle">Access your investment portal</p>
+                <p class="form-subtitle">Access your savings and loan portal</p>
                 
                 <form id="loginForm">
                     <div class="form-group">
@@ -289,10 +363,10 @@
                     </div>
                 </form>
                 
-                <div style="margin-top: 30px; padding: 20px; background-color: #f9f9f9; border-radius: 6px;">
-                    <p style="font-size: 14px; color: #666; margin-bottom: 10px;"><strong>Demo Credentials:</strong></p>
-                    <p style="font-size: 12px; color: #888;">Username: demo@ushuru.co.ke</p>
-                    <p style="font-size: 12px; color: #888;">Password: demo123</p>
+                <div class="demo-credentials">
+                    <p><strong>Demo Credentials:</strong></p>
+                    <p>Username: demo@finnlemm.co.ke</p>
+                    <p>Password: demo123</p>
                 </div>
             </div>
         </div>

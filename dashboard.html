@@ -3,16 +3,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ushuru Investment Co-operative - Members Portal</title>
+    <title>Finnlemm Sacco - Members Portal</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         :root {
-            --maroon: #7A1F23;
-            --gold: #F5B800;
-            --brown-gray: #6C3F33;
-            --light-gray: #f5f5f5;
-            --dark-gray: #333;
+            --navy-blue: #1a2b4a;
+            --light-gray: #f5f5f7;
+            --silver: #d1d5db;
+            --accent-blue: #2c4a7a;
             --white: #ffffff;
+            --dark-gray: #333;
             --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
         }
 
@@ -33,7 +33,7 @@
         /* Sidebar Styles */
         .sidebar {
             width: 250px;
-            background: linear-gradient(to bottom, var(--maroon), #5a1519);
+            background: linear-gradient(to bottom, var(--navy-blue), #0f1c33);
             color: var(--white);
             height: 100vh;
             position: fixed;
@@ -58,12 +58,12 @@
         .logo-icon {
             width: 40px;
             height: 40px;
-            background-color: var(--gold);
+            background-color: var(--silver);
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
-            color: var(--maroon);
+            color: var(--navy-blue);
             font-weight: bold;
         }
 
@@ -73,7 +73,10 @@
         }
 
         .logo-text span {
-            color: var(--gold);
+            color: var(--silver);
+            font-weight: normal;
+            font-size: 14px;
+            display: block;
         }
 
         .nav-links {
@@ -91,9 +94,9 @@
         }
 
         .nav-links li.active {
-            background-color: var(--gold);
-            color: var(--maroon);
-            border-left: 4px solid var(--gold);
+            background-color: var(--silver);
+            color: var(--navy-blue);
+            border-left: 4px solid var(--silver);
         }
 
         .nav-links a {
@@ -105,7 +108,7 @@
         }
 
         .nav-links li.active a {
-            color: var(--maroon);
+            color: var(--navy-blue);
             font-weight: bold;
         }
 
@@ -132,7 +135,7 @@
         }
 
         .header h1 {
-            color: var(--maroon);
+            color: var(--navy-blue);
             font-size: 24px;
         }
 
@@ -146,7 +149,7 @@
             width: 40px;
             height: 40px;
             border-radius: 50%;
-            background-color: var(--maroon);
+            background-color: var(--navy-blue);
             color: var(--white);
             display: flex;
             align-items: center;
@@ -157,15 +160,15 @@
         .notification-icon {
             position: relative;
             font-size: 20px;
-            color: var(--maroon);
+            color: var(--navy-blue);
         }
 
         .notification-badge {
             position: absolute;
             top: -5px;
             right: -5px;
-            background-color: var(--gold);
-            color: var(--maroon);
+            background-color: var(--silver);
+            color: var(--navy-blue);
             border-radius: 50%;
             width: 18px;
             height: 18px;
@@ -189,6 +192,7 @@
             box-shadow: var(--shadow);
             padding: 20px;
             transition: transform 0.3s;
+            border-left: 4px solid var(--navy-blue);
         }
 
         .card:hover {
@@ -204,7 +208,7 @@
 
         .card-title {
             font-size: 18px;
-            color: var(--maroon);
+            color: var(--navy-blue);
             font-weight: 600;
         }
 
@@ -212,8 +216,8 @@
             width: 40px;
             height: 40px;
             border-radius: 8px;
-            background-color: rgba(122, 31, 35, 0.1);
-            color: var(--maroon);
+            background-color: rgba(26, 43, 74, 0.1);
+            color: var(--navy-blue);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -248,7 +252,7 @@
 
         .chart-title, .summary-title {
             font-size: 18px;
-            color: var(--maroon);
+            color: var(--navy-blue);
             margin-bottom: 15px;
             font-weight: 600;
         }
@@ -284,7 +288,7 @@
 
         .summary-value {
             font-weight: 600;
-            color: var(--maroon);
+            color: var(--navy-blue);
         }
 
         /* Recent Activity */
@@ -297,7 +301,7 @@
 
         .activity-title {
             font-size: 18px;
-            color: var(--maroon);
+            color: var(--navy-blue);
             margin-bottom: 15px;
             font-weight: 600;
         }
@@ -321,8 +325,8 @@
             width: 40px;
             height: 40px;
             border-radius: 50%;
-            background-color: rgba(245, 184, 0, 0.1);
-            color: var(--gold);
+            background-color: rgba(209, 213, 219, 0.3);
+            color: var(--navy-blue);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -350,13 +354,26 @@
 
         .login-left {
             flex: 1;
-            background: linear-gradient(to bottom right, var(--maroon), #5a1519);
+            background: linear-gradient(to bottom right, var(--navy-blue), #0f1c33);
             display: flex;
             flex-direction: column;
             justify-content: center;
             align-items: center;
             color: var(--white);
             padding: 40px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .login-left::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0,0 L100,0 L100,100 Z" fill="rgba(255,255,255,0.05)"/></svg>');
+            background-size: cover;
         }
 
         .login-logo {
@@ -364,17 +381,19 @@
             align-items: center;
             gap: 15px;
             margin-bottom: 30px;
+            position: relative;
+            z-index: 1;
         }
 
         .login-logo-icon {
             width: 60px;
             height: 60px;
-            background-color: var(--gold);
+            background-color: var(--silver);
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
-            color: var(--maroon);
+            color: var(--navy-blue);
             font-weight: bold;
             font-size: 24px;
         }
@@ -385,7 +404,11 @@
         }
 
         .login-logo-text span {
-            color: var(--gold);
+            color: var(--silver);
+            font-weight: normal;
+            font-size: 20px;
+            display: block;
+            margin-top: 5px;
         }
 
         .login-tagline {
@@ -393,10 +416,14 @@
             margin-bottom: 40px;
             text-align: center;
             max-width: 500px;
+            position: relative;
+            z-index: 1;
         }
 
         .login-features {
             max-width: 500px;
+            position: relative;
+            z-index: 1;
         }
 
         .login-feature {
@@ -407,7 +434,7 @@
         }
 
         .login-feature i {
-            color: var(--gold);
+            color: var(--silver);
             font-size: 20px;
         }
 
@@ -417,6 +444,7 @@
             justify-content: center;
             align-items: center;
             padding: 40px;
+            background-color: var(--white);
         }
 
         .login-form {
@@ -426,7 +454,7 @@
 
         .form-title {
             font-size: 28px;
-            color: var(--maroon);
+            color: var(--navy-blue);
             margin-bottom: 10px;
         }
 
@@ -455,8 +483,9 @@
         }
 
         .form-input:focus {
-            border-color: var(--maroon);
+            border-color: var(--navy-blue);
             outline: none;
+            box-shadow: 0 0 0 2px rgba(26, 43, 74, 0.2);
         }
 
         .form-options {
@@ -473,8 +502,9 @@
         }
 
         .forgot-password {
-            color: var(--maroon);
+            color: var(--navy-blue);
             text-decoration: none;
+            font-weight: 500;
         }
 
         .btn {
@@ -490,21 +520,21 @@
         }
 
         .btn-primary {
-            background-color: var(--maroon);
+            background-color: var(--navy-blue);
             color: var(--white);
         }
 
         .btn-primary:hover {
-            background-color: #5a1519;
+            background-color: var(--accent-blue);
         }
 
         .btn-secondary {
-            background-color: var(--gold);
-            color: var(--maroon);
+            background-color: var(--silver);
+            color: var(--navy-blue);
         }
 
         .btn-secondary:hover {
-            background-color: #e0a800;
+            background-color: #b8c2cc;
         }
 
         .form-footer {
@@ -514,9 +544,51 @@
         }
 
         .form-footer a {
-            color: var(--maroon);
+            color: var(--navy-blue);
             text-decoration: none;
             font-weight: 500;
+        }
+
+        .demo-credentials {
+            margin-top: 30px;
+            padding: 20px;
+            background-color: var(--light-gray);
+            border-radius: 6px;
+            border-left: 4px solid var(--navy-blue);
+        }
+
+        .demo-credentials p {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 10px;
+        }
+
+        .demo-credentials p:first-child {
+            font-weight: bold;
+        }
+
+        .demo-credentials p:last-child {
+            margin-bottom: 0;
+        }
+
+        .sacco-info {
+            margin-top: 40px;
+            padding: 20px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            max-width: 500px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .sacco-info h3 {
+            margin-bottom: 10px;
+            color: var(--silver);
+        }
+        
+        .sacco-info p {
+            font-size: 14px;
+            line-height: 1.5;
         }
 
         /* Responsive Design */
@@ -551,6 +623,13 @@
                 grid-template-columns: 1fr;
             }
         }
+
+        .logo-image {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            object-fit: contain;
+        }
     </style>
 </head>
 <body>
@@ -558,8 +637,8 @@
     <div class="sidebar">
         <div class="logo-container">
             <div class="logo">
-                <div class="logo-icon">U</div>
-                <div class="logo-text">USHURU <span>INVESTMENT</span></div>
+                <div class="logo-icon">F</div>
+                <div class="logo-text">FINNLEMM <span>SACCO</span></div>
             </div>
         </div>
         
@@ -577,21 +656,21 @@
                 </a>
             </li>
             <li>
-                <a href="contributions.html">
+                <a href="savings.html">
+                    <i class="fas fa-piggy-bank"></i>
+                    <span class="nav-text">Savings</span>
+                </a>
+            </li>
+            <li>
+                <a href="loans.html">
                     <i class="fas fa-hand-holding-usd"></i>
-                    <span class="nav-text">Contributions</span>
+                    <span class="nav-text">Loans</span>
                 </a>
             </li>
             <li>
-                <a href="investments.html">
-                    <i class="fas fa-chart-line"></i>
-                    <span class="nav-text">Investments</span>
-                </a>
-            </li>
-            <li>
-                <a href="refunds.html">
+                <a href="contributions.html">
                     <i class="fas fa-file-invoice-dollar"></i>
-                    <span class="nav-text">Refunds</span>
+                    <span class="nav-text">Contributions</span>
                 </a>
             </li>
             <li>
@@ -633,9 +712,9 @@
         <div class="dashboard-cards">
             <div class="card">
                 <div class="card-header">
-                    <div class="card-title">Total Contributions</div>
+                    <div class="card-title">Total Savings</div>
                     <div class="card-icon">
-                        <i class="fas fa-wallet"></i>
+                        <i class="fas fa-piggy-bank"></i>
                     </div>
                 </div>
                 <div class="card-value">KSh 245,680</div>
@@ -644,18 +723,18 @@
             
             <div class="card">
                 <div class="card-header">
-                    <div class="card-title">Active Investments</div>
+                    <div class="card-title">Active Loans</div>
                     <div class="card-icon">
-                        <i class="fas fa-chart-pie"></i>
+                        <i class="fas fa-hand-holding-usd"></i>
                     </div>
                 </div>
-                <div class="card-value">3</div>
-                <div class="card-footer">2 plots, 1 unit trust</div>
+                <div class="card-value">2</div>
+                <div class="card-footer">KSh 150,000 total</div>
             </div>
             
             <div class="card">
                 <div class="card-header">
-                    <div class="card-title">Next Payment Due</div>
+                    <div class="card-title">Next Contribution</div>
                     <div class="card-icon">
                         <i class="fas fa-calendar-alt"></i>
                     </div>
@@ -668,10 +747,10 @@
         <!-- Charts and Summary -->
         <div class="charts-container">
             <div class="chart-card">
-                <div class="chart-title">Contribution History</div>
+                <div class="chart-title">Savings History</div>
                 <div class="chart-placeholder">
                     <i class="fas fa-chart-bar" style="font-size: 48px; margin-right: 10px;"></i>
-                    Contribution Chart Visualization
+                    Savings Chart Visualization
                 </div>
             </div>
             
@@ -686,7 +765,10 @@
                         <span class="summary-label">Deposits</span>
                         <span class="summary-value">KSh 85,000</span>
                     </li>
-
+                    <li>
+                        <span class="summary-label">Loan Balance</span>
+                        <span class="summary-value">KSh 150,000</span>
+                    </li>
                     <li>
                         <span class="summary-label">Dividends YTD</span>
                         <span class="summary-value">KSh 12,450</span>
@@ -704,7 +786,7 @@
                         <i class="fas fa-money-bill-wave"></i>
                     </div>
                     <div class="activity-details">
-                        <div class="activity-description">Monthly contribution payment</div>
+                        <div class="activity-description">Monthly savings contribution</div>
                         <div class="activity-time">Today, 10:30 AM</div>
                     </div>
                     <div class="activity-amount">KSh 10,000</div>
@@ -714,10 +796,10 @@
                         <i class="fas fa-file-contract"></i>
                     </div>
                     <div class="activity-details">
-                        <div class="activity-description">Investment application submitted</div>
+                        <div class="activity-description">Loan application submitted</div>
                         <div class="activity-time">Yesterday, 2:15 PM</div>
                     </div>
-                    <div class="activity-amount">Plot #245</div>
+                    <div class="activity-amount">KSh 200,000</div>
                 </li>
                 <li>
                     <div class="activity-icon">

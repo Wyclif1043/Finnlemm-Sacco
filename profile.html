@@ -3,16 +3,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ushuru Investment Co-operative - Profile</title>
+    <title>Finnlemm Sacco - Profile</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         :root {
-            --maroon: #7A1F23;
-            --gold: #F5B800;
-            --brown-gray: #6C3F33;
-            --light-gray: #f5f5f5;
-            --dark-gray: #333;
+            --navy-blue: #1a2b4a;
+            --light-gray: #f5f5f7;
+            --silver: #d1d5db;
+            --accent-blue: #2c4a7a;
             --white: #ffffff;
+            --dark-gray: #333;
             --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
         }
 
@@ -33,7 +33,7 @@
         /* Sidebar Styles */
         .sidebar {
             width: 250px;
-            background: linear-gradient(to bottom, var(--maroon), #5a1519);
+            background: linear-gradient(to bottom, var(--navy-blue), #0f1c33);
             color: var(--white);
             height: 100vh;
             position: fixed;
@@ -58,12 +58,12 @@
         .logo-icon {
             width: 40px;
             height: 40px;
-            background-color: var(--gold);
+            background-color: var(--silver);
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
-            color: var(--maroon);
+            color: var(--navy-blue);
             font-weight: bold;
         }
 
@@ -73,7 +73,10 @@
         }
 
         .logo-text span {
-            color: var(--gold);
+            color: var(--silver);
+            font-weight: normal;
+            font-size: 14px;
+            display: block;
         }
 
         .nav-links {
@@ -91,9 +94,9 @@
         }
 
         .nav-links li.active {
-            background-color: var(--gold);
-            color: var(--maroon);
-            border-left: 4px solid var(--gold);
+            background-color: var(--silver);
+            color: var(--navy-blue);
+            border-left: 4px solid var(--silver);
         }
 
         .nav-links a {
@@ -105,7 +108,7 @@
         }
 
         .nav-links li.active a {
-            color: var(--maroon);
+            color: var(--navy-blue);
             font-weight: bold;
         }
 
@@ -132,7 +135,7 @@
         }
 
         .header h1 {
-            color: var(--maroon);
+            color: var(--navy-blue);
             font-size: 24px;
         }
 
@@ -146,7 +149,7 @@
             width: 40px;
             height: 40px;
             border-radius: 50%;
-            background-color: var(--maroon);
+            background-color: var(--navy-blue);
             color: var(--white);
             display: flex;
             align-items: center;
@@ -157,15 +160,15 @@
         .notification-icon {
             position: relative;
             font-size: 20px;
-            color: var(--maroon);
+            color: var(--navy-blue);
         }
 
         .notification-badge {
             position: absolute;
             top: -5px;
             right: -5px;
-            background-color: var(--gold);
-            color: var(--maroon);
+            background-color: var(--silver);
+            color: var(--navy-blue);
             border-radius: 50%;
             width: 18px;
             height: 18px;
@@ -188,6 +191,7 @@
             border-radius: 8px;
             box-shadow: var(--shadow);
             padding: 20px;
+            border-left: 4px solid var(--navy-blue);
         }
 
         .profile-header {
@@ -204,7 +208,7 @@
             width: 120px;
             height: 120px;
             border-radius: 50%;
-            background-color: var(--maroon);
+            background-color: var(--navy-blue);
             color: var(--white);
             display: flex;
             align-items: center;
@@ -212,13 +216,13 @@
             font-size: 40px;
             font-weight: bold;
             margin-bottom: 15px;
-            border: 4px solid var(--gold);
+            border: 4px solid var(--silver);
         }
 
         .profile-name {
             font-size: 22px;
             font-weight: 600;
-            color: var(--maroon);
+            color: var(--navy-blue);
             margin-bottom: 5px;
         }
 
@@ -277,31 +281,31 @@
         }
 
         .btn-primary {
-            background-color: var(--maroon);
+            background-color: var(--navy-blue);
             color: var(--white);
         }
 
         .btn-primary:hover {
-            background-color: #5a1519;
+            background-color: var(--accent-blue);
         }
 
         .btn-secondary {
-            background-color: var(--gold);
-            color: var(--maroon);
+            background-color: var(--silver);
+            color: var(--navy-blue);
         }
 
         .btn-secondary:hover {
-            background-color: #e0a800;
+            background-color: #b8c2cc;
         }
 
         .btn-outline {
             background-color: transparent;
-            border: 1px solid var(--maroon);
-            color: var(--maroon);
+            border: 1px solid var(--navy-blue);
+            color: var(--navy-blue);
         }
 
         .btn-outline:hover {
-            background-color: rgba(122, 31, 35, 0.1);
+            background-color: rgba(26, 43, 74, 0.1);
         }
 
         /* Profile Sections */
@@ -311,6 +315,7 @@
             box-shadow: var(--shadow);
             padding: 20px;
             margin-bottom: 20px;
+            border-left: 4px solid var(--navy-blue);
         }
 
         .section-header {
@@ -324,12 +329,12 @@
 
         .section-title {
             font-size: 18px;
-            color: var(--maroon);
+            color: var(--navy-blue);
             font-weight: 600;
         }
 
         .section-action {
-            color: var(--maroon);
+            color: var(--navy-blue);
             text-decoration: none;
             font-weight: 500;
             font-size: 14px;
@@ -362,8 +367,9 @@
         }
 
         .form-input:focus, .form-select:focus {
-            border-color: var(--maroon);
+            border-color: var(--navy-blue);
             outline: none;
+            box-shadow: 0 0 0 2px rgba(26, 43, 74, 0.2);
         }
 
         .form-textarea {
@@ -377,8 +383,9 @@
         }
 
         .form-textarea:focus {
-            border-color: var(--maroon);
+            border-color: var(--navy-blue);
             outline: none;
+            box-shadow: 0 0 0 2px rgba(26, 43, 74, 0.2);
         }
 
         .form-note {
@@ -403,13 +410,13 @@
         }
 
         .document-card:hover {
-            border-color: var(--maroon);
+            border-color: var(--navy-blue);
             box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
         }
 
         .document-icon {
             font-size: 24px;
-            color: var(--maroon);
+            color: var(--navy-blue);
             margin-bottom: 10px;
         }
 
@@ -448,9 +455,10 @@
         }
 
         .document-action {
-            color: var(--maroon);
+            color: var(--navy-blue);
             text-decoration: none;
             font-size: 12px;
+            font-weight: 500;
         }
 
         /* Next of Kin Section */
@@ -464,6 +472,7 @@
             border: 1px solid #eee;
             border-radius: 6px;
             padding: 15px;
+            border-left: 3px solid var(--navy-blue);
         }
 
         .kin-header {
@@ -475,7 +484,7 @@
 
         .kin-name {
             font-weight: 600;
-            color: var(--maroon);
+            color: var(--navy-blue);
         }
 
         .kin-relationship {
@@ -530,8 +539,8 @@
     <div class="sidebar">
         <div class="logo-container">
             <div class="logo">
-                <div class="logo-icon">U</div>
-                <div class="logo-text">USHURU <span>INVESTMENT</span></div>
+                <div class="logo-icon">F</div>
+                <div class="logo-text">FINNLEMM <span>SACCO</span></div>
             </div>
         </div>
         
@@ -549,21 +558,21 @@
                 </a>
             </li>
             <li>
-                <a href="contributions.html">
+                <a href="savings.html">
+                    <i class="fas fa-piggy-bank"></i>
+                    <span class="nav-text">Savings</span>
+                </a>
+            </li>
+            <li>
+                <a href="loans.html">
                     <i class="fas fa-hand-holding-usd"></i>
-                    <span class="nav-text">Contributions</span>
+                    <span class="nav-text">Loans</span>
                 </a>
             </li>
             <li>
-                <a href="investments.html">
-                    <i class="fas fa-chart-line"></i>
-                    <span class="nav-text">Investments</span>
-                </a>
-            </li>
-            <li>
-                <a href="refunds.html">
+                <a href="contributions.html">
                     <i class="fas fa-file-invoice-dollar"></i>
-                    <span class="nav-text">Refunds</span>
+                    <span class="nav-text">Contributions</span>
                 </a>
             </li>
             <li>
@@ -607,7 +616,7 @@
                 <div class="profile-header">
                     <div class="profile-avatar">JM</div>
                     <h2 class="profile-name">John Member</h2>
-                    <div class="profile-id">Member ID: USH-2023-0456</div>
+                    <div class="profile-id">Member ID: FIN-2023-0456</div>
                     <span class="profile-status">Active Member</span>
                 </div>
                 
@@ -703,12 +712,12 @@
                     <form>
                         <div class="form-row">
                             <div class="form-group">
-                                <label class="form-label">Employer</label>
-                                <input type="text" class="form-input" value="Kenya Commercial Bank" readonly>
+                                <label class="form-label">Organization</label>
+                                <input type="text" class="form-input" value="Finnish Embassy" readonly>
                             </div>
                             <div class="form-group">
                                 <label class="form-label">Position</label>
-                                <input type="text" class="form-input" value="Senior Accountant" readonly>
+                                <input type="text" class="form-input" value="Administrative Officer" readonly>
                             </div>
                         </div>
                         
@@ -719,11 +728,9 @@
                             </div>
                             <div class="form-group">
                                 <label class="form-label">Work Address</label>
-                                <input type="text" class="form-input" value="KCB Plaza, Nairobi CBD" readonly>
+                                <input type="text" class="form-input" value="Finnish Embassy, Nairobi" readonly>
                             </div>
                         </div>
-                        
-                        
                     </form>
                 </div>
 
